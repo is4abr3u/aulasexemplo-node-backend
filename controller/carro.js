@@ -3,7 +3,7 @@ import ServiceCarro from '../service/carro.js'
 class ControllerCarro {
 
     // recebebimento e saida das info 
-    Buscar(_, res) {
+    async Buscar(_, res) {
         try {
             const carros = ServiceCarro.Buscar()
             res.send({ mensagem: carros })
@@ -17,7 +17,7 @@ class ControllerCarro {
 
     }
 
-    Detalhe(req, res) {
+    async Detalhe(req, res) {
         try {
 
             const id = req.params.id
@@ -35,40 +35,43 @@ class ControllerCarro {
 
     }
     // funçao(parametros, parametros, parametros)
-    Criar(req, res) {
+    async Criar(req, res) {
         try {
-
             const { id, marca, ano } = req.body
 
-            res.status(201).send({ menssagem: "Cadastro feito" })
-
+            await ServiceCarro.Criar(id, marca, ano)
+            
+            res.status(201).send({ mensagem: "Cadastrado com sucesso" })
         } catch (error) {
-
             res.status(500).send({
-                mensagem: error.menssagem
+                mensagem: error.message
             })
         }
 
     }
 
-    Alterar(req, res) {
+    async Alterar(req, res) {
 
         try {
+            const { marca, ano } = req.body
+            const id = req.params.id
 
+           await ServiceCarro.Alterar(id, marca, ano)
+            
+            res.status(201).send({ mensagem: "Cadastrado com sucesso" })
         } catch (error) {
-
             res.status(500).send({
-                mensagem: error.menssagem
+                mensagem: error.message
             })
         }
     }
 
-    Deletar(req, res) {
+    async Deletar(req, res) {
 
         try {
             const id = req.body.id
 
-            ServiceCarro.Deletar(id)
+           await ServiceCarro.Deletar(id)
 
             res.status(204).send({ menssagem: "deletado" })
         } catch (error) {

@@ -1,3 +1,44 @@
-const RepositoryCarros = []
+import carro from '../model/carro.js'
 
-export default RepositoryCarros 
+// INSERT INTO carros (marca, ano) VALUES ("FIAT", 1998)
+class RepositoryCarro {
+    
+    async Find() {
+            const carroDetalhes = await carro.findByPk(id)
+
+        return carroDetalhes
+    }
+
+    async Create(id) {
+    const carroDetalhes = await carro.findByPk(id)
+
+        return carroDetalhes
+    }
+
+    async Update(id, marca, ano) {
+        const carroAlterar = await carro.findByPk(id)
+
+        if(!carroAlterar){
+            throw new Error ("Carro não encontrado")
+        }
+
+        carroAlterar.marca = marca || carroAlterar.marca
+        carroAlterar.ano = ano || carroAlterar.ano
+
+        await carroAlterar.save()
+    }
+
+    async Delete(id) {
+
+        const carroDeletar = await carro.findByPk(id)
+        if(!carroDeletar){
+            throw new Error ("Carro não encontrado")
+        }
+
+        await carroDeletar.destroy()
+
+        return carroDeletar
+    }
+}
+
+export default new RepositoryCarro()

@@ -7,7 +7,13 @@ app.use(express.json())
 
 app.use("/api/v1/carro", carro)
 
-
-app.listen(3000, () => {
-    console.log("Servidor escutando na porta 3000")
-})
+database.db
+    .sync({ force: false})
+    .then((_) => {
+        app.listen(3000, () => {
+            console.log("Servidor rodando na porta 3000")
+        })
+    })
+    .catch((e) => {
+        console.log(e)
+    })

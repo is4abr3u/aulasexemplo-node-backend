@@ -1,51 +1,57 @@
-import RepositoryCarros from '../repository/carro.js'
+import RepositoryCarro from '../repository/carro.js'
 
 class ServiceCarro {
 
-    //throw
-
-    // core -> regra de negócio
-    Buscar() { 
-        return RepositoryCarros
+    // Core- Regra de Negocio
+    async Buscar() {
+        return RepositoryCarro.Find()
     }
 
-    Detalhe(id) { 
+    Detalhe(id) {
+        // if(!id) {
+        //     throw new Error("Favor informar o ID")
+        // }
 
-        if (!id) {
-            throw new Error("Favor informar o id")
-  }
-      
-        const carro = RepositoryCarros.find(it => id === id)
+        // const carro = RepositoryCarro.find(it => it.id === id)
         
-        if (!carro) {
-            throw new Error(`ID ${id} fo carro não encontrado`)
+        // if(!carro) {
+        //     throw new Error(`ID ${id} do carro não encontrado`)
+        // }
+
+        // return carro
+    }
+    // Função(parametros, parametros, parametros)
+    async Criar(marca, ano) {
+        if (!marca || !ano) {
+            throw new Error("Favor informar todos os dados")
         }
-        return carro 
-          
+        // retorna o carro que foi criado
+        const carro = await RepositoryCarro.Create(marca, ano) 
+
+
+        return carro
     }
 
-    Criar() {
+    async Alterar(id, marca, ano) {
+
         if (!id || !marca || !ano) {
-            throw new Error ("Favor informar todos os dados")
-                // res.send({ menssagem: " Informe todos os dados" })
-                // return
-            }
+            throw new Error("Favor informar os dados");
+        }
 
-            RepositoryCarros.push({ id, marca, ano })
-            return { id, marca, ano }
+        
+        const carroAlterado = await RepositoryCarro.Update(id, marca,ano)
 
+        return carroAlterado
     }
 
-    Alterar() { }
+    async Deletar(id) {
+        if (!id) {
+            throw new Error("Favor informar o ID")
+        }
+        
+        const carro = await RepositoryCarro.Delete(id)
 
-    Deletar(id) { 
-         if (!id) {
-            throw new Error("Favor informar o id")
-  }
-          RepositoryCarros.splice(it => id === id, 1)
-
-          return id
-
+        return id
     }
 
 }

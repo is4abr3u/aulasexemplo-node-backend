@@ -1,5 +1,4 @@
 import express from "express"
-import carros from "../repository/carro.js"
 import ControllerCarro from "../controller/carro.js"
 
 const router = express.Router()
@@ -18,6 +17,6 @@ router.post("/criar", ControllerCarro.Criar)
 router.post("/alterar", ControllerCarro.Alterar)
 
 //delete 
-router.post("/deletar", ControllerCarro.Deleter)
+router.post("/deletar", ControllerCarro.Deletar)
 
 export default router 

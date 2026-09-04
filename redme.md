@@ -14,11 +14,28 @@
 
  - Interage com o services 
 
+ - EXECUTADO QUANDO O CLIENTE FAZ UMA REQUISIÇÃO, por isso não tem constructor()
+
  # MIDDLEWARE
  - Funçoes de pré e pós processamento, pra nao deixar nada de errado chegar no controlller
 
  # MODELS 
  - Estrutura de dados que vai ser usada para interagir com o banco de dados 
 
+ - EXECUTADO AO INICIALIZAR A APLICAÇÃO, por isso tem constructor()
+
+
  # REPOSITORY 
  - Não sao banco de dados
+ - manipula os valores do banco, intermediario(manipulador), pega infos que o cliente passou e manda para o banco  
+
+ # CONFIG- DATABASE
+ - "./config/database" serve para realizar a configuração do banco de dados 
+ - EXECUTADO AO INICIALIZAR A APLICAÇÃO, por isso tem constructor()
+
+ ## FORCE: FALSE/TRUE (LOCALIZADO NO INDEX.JS)
+ - force: false -> deixa salvo o teu banco 
+ - force: true -> manda o teu banco pro espaço (usado quando voce quer resetar o banco de dados)
+
+ # Async e await 
+ - Async simboliza que a função retorna uma "promessa" 
