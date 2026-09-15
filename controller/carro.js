@@ -40,7 +40,7 @@ class ControllerCarro {
             const { id, marca, ano } = req.body
 
             await ServiceCarro.Criar(id, marca, ano)
-            
+
             res.status(201).send({ mensagem: "Cadastrado com sucesso" })
         } catch (error) {
             res.status(500).send({
@@ -56,8 +56,8 @@ class ControllerCarro {
             const { marca, ano } = req.body
             const id = req.params.id
 
-           await ServiceCarro.Alterar(id, marca, ano)
-            
+            await ServiceCarro.Alterar(id, marca, ano)
+
             res.status(201).send({ mensagem: "Cadastrado com sucesso" })
         } catch (error) {
             res.status(500).send({
@@ -71,7 +71,7 @@ class ControllerCarro {
         try {
             const id = req.body.id
 
-           await ServiceCarro.Deletar(id)
+            await ServiceCarro.Deletar(id)
 
             res.status(204).send({ menssagem: "deletado" })
         } catch (error) {

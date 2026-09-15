@@ -5,7 +5,7 @@ const router = express.Router()
 //crud-> Create, Read, Update, Delete 
 
 //buscar todas
-router.get("/buscar", ControllerCarro.Buscar)
+router.get("/buscar",  ControllerCarro.Buscar)
 
 // bucar um 
 router.get("/detalhe/:id", ControllerCarro.Detalhe)

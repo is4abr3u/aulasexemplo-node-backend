@@ -19,6 +19,10 @@
  # MIDDLEWARE
  - Funçoes de pré e pós processamento, pra nao deixar nada de errado chegar no controlller
 
+ - credencial que vai no meio do endpoint e da função 
+ - rota de login, ou criar conta noa tem middleware
+ - para isso: npm
+
  # MODELS 
  - Estrutura de dados que vai ser usada para interagir com o banco de dados 
 
